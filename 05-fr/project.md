@@ -16,10 +16,10 @@ Specyfikacja wymagań funkcjonalnych w ramach informatyzacji procesu sprzedaży 
 
 **Scenariusz główny:**
 1. [Sprzedający](#ac1) wystawia produkt na aukcję. ([UC1](#uc1))
-2. [Kupujący](#ac2) oferuje kwotę za produkt wyższą od aktualnie najwyższej oferty. ([BR1](#br1))
+2. [Kupujący](#ac2) oferuje kwotę za produkt wyższą od aktualnie najwyższej oferty. ([BR1](#br1)) ([UC2](#uc2))
 3. [Kupujący](#ac2) wygrywa aukcję ([BR2](#br2))
-4. [Kupujący](#ac2) przekazuje należność Sprzedającemu.
-5. [Sprzedający](#ac1) przekazuje produkt Kupującemu.
+4. [Kupujący](#ac2) przekazuje należność Sprzedającemu. ([UC3](#uc3))
+5. [Sprzedający](#ac1) przekazuje produkt Kupującemu. ([UC4](#uc4))
 
 **Scenariusze alternatywne:** 
 
@@ -49,11 +49,12 @@ Osoba chcąca zakupić produkt na aukcji.
 ### Aktorzy i ich cele
 
 [Sprzedający](#ac1):
-* [UC1](#uc1): Wystawienie produktu na aukcję
-* ...
+* [UC1](#uc1): Wystawienie produktu na aukcję (Ustawienie parametrów produktów wraz z ceną wywoławczą)
+* [UC4](#uc4): Przekazanie produktu kupującemu
 
 [Kupujący](#ac2)
-* ...
+* [UC2](#uc2): Podbicie oferty
+* [UC3](#uc3): Zapłacenie za produkt przy pomocy przelewu lub płatności elektronicznych
 
 ---
 <a id="uc1"></a>
@@ -77,20 +78,55 @@ Osoba chcąca zakupić produkt na aukcji.
 ---
 
 <a id="uc2"></a>
-### UC2: ...
+### UC2: Przebicie najwyższej oferty
 
 **Aktorzy:** [Sprzedający](#ac1), [Kupujący](#ac2), ...
 
 **Scenariusz główny:**
-1. ...
+1. [Kupujący](#ac2) Zgłasza chęć licytacji
+2. System prosi o podanie kwoty 
+3. [Kupujący](#ac2) Kupujący podaje kwotę wyższą od aktualnej
+4. System sprawdza czy kwota jest wyższa niż aktualna
+5. System infomruje o zatwierdzeniu kwoty
 
 **Scenariusze alternatywne:** 
 
-1.A. ...
-* 4.A.1. ...
+4.A. Podano niższą kwotę
+* 4.A.1. System infomruje o podaniu zbyt niskiej kwoty
+* 4.A.2. Powrót do kroku 2.
 
 ---
 
+<a id="uc3"></a>
+### UC3: Zrealizowanie płatności
+
+**Aktorzy:** [Kupujący](#ac2), [OperatorPłatności](#ac3)
+
+**Scenariusz główny:**
+1. System informuje o wygraniu aukcji
+2. System umożliwia wybór sposobu płatności 
+3. [OperatorPłatności](#ac3): tworzy ofertę
+4. System wysyła link do płatności elektronicznej
+5. [Kupujący] realizuje płatność
+6. System informuje o pomyślnym zrealizowaniu płatności
+
+**Scenariusze alternatywne:** 
+
+5.A. Nie wsytarczające zasoby pieniężne na koncie kupującego
+* 4.A.1. System infomruje o odrzuceniu płatności
+* 4.A.2. Powrót do kroku 2.
+
+<a id="uc4"></a>
+### UC4: Zrealizowanie płatności
+
+**Aktorzy:** [Sprzedający](#ac1), [Kupujący](#ac2), [Kurier](#ac3)
+
+**Scenariusz główny:**
+1. 
+
+**Scenariusze alternatywne:** 
+
+5.A. S
 ## Obiewkty biznesowe (inaczje obiekty dziedzinowe lub informatycjne)
 
 ### BO1: Aukcja
